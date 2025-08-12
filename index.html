@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pham Dang Viet Bach - Information Technology Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #ff6b35);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(0, 212, 255, 0.1), 
+                rgba(255, 107, 53, 0.1), 
+                rgba(138, 43, 226, 0.1),
+                rgba(0, 150, 255, 0.1));
+            background-size: 300% 300%;
+            animation: gradientMove 8s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #ff6b35, #8a2be2);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGradient 4s ease infinite;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        @keyframes textGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .hero .description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #00d4ff, #ff6b35);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #00d4ff, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        /* About Me */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            background: linear-gradient(135deg, #00d4ff, #ff6b35);
+            border-radius: 20px;
+            z-index: -1;
+            animation: pulse 3s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .placeholder-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 107, 53, 0.2));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #00d4ff;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .gpa-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 107, 53, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gpa-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #ff6b35);
+            animation: loading 3s ease infinite;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .gpa-title {
+            font-size: 1.5rem;
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .gpa-scores {
+            display: flex;
+            justify-content: space-around;
+            gap: 2rem;
+        }
+
+        .score {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ff6b35;
+        }
+
+        /* Awards Timeline */
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #00d4ff, #ff6b35);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 3rem 0;
+            opacity: 0;
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            animation-delay: 0.2s;
+        }
+
+        .timeline-item:nth-child(even) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-content {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 107, 53, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            width: 45%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 55%;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: 0%;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .timeline-year {
+            position: absolute;
+            left: 50%;
+            top: 1%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #00d4ff, #ff6b35);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 10;
+        }
+
+        .award-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .award-description {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        /* Leadership Timeline */
+        .leadership-timeline {
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        .leadership-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #00d4ff, #ff6b35);
+            transform: translateX(-50%);
+        }
+
+        .leadership-item {
+            position: relative;
+            margin: 3rem 0;
+            opacity: 0;
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        .leadership-item:nth-child(odd) {
+            animation-delay: 0.2s;
+        }
+
+        .leadership-item:nth-child(even) {
+            animation-delay: 0.4s;
+        }
+
+        .leadership-content {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 107, 53, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            width: 45%;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .leadership-item:nth-child(odd) .leadership-content {
+            margin-left: 55%;
+        }
+
+        .leadership-item:nth-child(even) .leadership-content {
+            margin-right: 55%;
+        }
+
+        .leadership-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .leadership-year {
+            position: absolute;
+            left: 50%;
+            top: 1%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #00d4ff, #ff6b35);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 10;
+        }
+
+        .leadership-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .leadership-description {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 107, 53, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #ff6b35, #8a2be2);
+            background-size: 300% 300%;
+            animation: gradientMove 3s ease infinite;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00d4ff, #ff6b35);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-year {
+                left: 20px;
+                transform: translateY(-50%);
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-content, .award-carousel {
+                width: 90%;
+                margin: 20px auto;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Particles for meteor shower effect */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: meteorFloat 10s infinite linear;
+            opacity: 0.7;
+        }
+
+        @keyframes meteorFloat {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles effect -->
+    <div class="particles">
+        <div class="particle" style="left: 5%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 15%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 25%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 35%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 45%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 55%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 65%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 75%; animation-delay: 7s;"></div>
+        <div class="particle" style="left: 85%; animation-delay: 8s;"></div>
+        <div class="particle" style="left: 95%; animation-delay: 9s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="award.html">Honors & Awards</a></li>
+            <li><a href="#leadership">Leadership & Social Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content fade-in">
+            <h1>PHAM DANG VIET BACH</h1>
+            <div class="subtitle">Information Technology | Computer Science Excellence</div>
+            <p class="description">
+                Welcome to my portfolio! I'm Pham Dang Viet Bach, a Grade 11 Computer Science student at HUS High School for the Gifted. 
+                I'm passionate about Information Technology, problem-solving, and exploring the endless possibilities of computer science. 
+                Take a look at my journey below!
+            </p>
+            <a href="#about" class="cta-button">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">About Me</h2>
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <div class="placeholder-image">Portrait/Video About Me</div>
+                </div>
+                <div class="about-text fade-in">
+                    <p>
+                        I am Pham Dang Viet Bach, a Grade 11 student specializing in Computer Science at HUS High School for the Gifted. 
+                        My academic journey has been marked by unwavering dedication, with exceptional academic performance throughout my studies.
+                    </p>
+                    
+                    <div class="gpa-box">
+                        <div class="gpa-title">Academic Excellence</div>
+                        <div class="gpa-scores">
+                            <div>
+                                <div>Grade 10</div>
+                                <div class="score">9.0</div>
+                            </div>
+                            <div>
+                                <div>Grade 11</div>
+                                <div class="score">9.3</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>
+                        Technology, for me, is not just a field of study—it is a gateway to innovation, empowerment, and real-world impact. 
+                        I am especially drawn to the intersections of artificial intelligence, software development, and social good. 
+                        I am committed to pursuing undergraduate studies in Information Technology in the United States, where I hope to 
+                        immerse myself in advanced research environments, collaborate with future-forward thinkers, and harness the power 
+                        of code to solve complex, human-centered problems.
+                    </p>
+                    
+                    <p>
+                        Alongside my academic pursuits, I have been fortunate to earn international recognition in informatics and AI research 
+                        competitions, and I remain actively involved in community-centered initiatives that keep me grounded in empathy and purpose. 
+                        These experiences have only strengthened my belief that technology must serve humanity—and that meaningful change begins 
+                        with both curiosity and compassion.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Honors & Awards</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <a href="award.html#hkico" target="_blank" style="text-decoration: none; color: inherit;">
+                        <div class="timeline-content" style="margin-left:0; margin-right:55%;">
+                            <h3 class="award-title">Silver Medal – HKICO Informatics Competition</h3>
+                            <div class="award-carousel" data-images='["img/hkico1.jpg","img/hkico2.jpg"]'>
+                                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/HKICO.jpg" alt="HKICO Informatics Competition" class="carousel-img" style="max-width: 100%; max-height: 220px; display: block; margin: 0 auto; object-fit: contain;">
+                            </div>
+                            <p class="award-description">
+                            Earned at an international informatics contest recognizing excellence in algorithmic thinking and problem-solving. 
+                            Ranked among the top 16% globally.
+                            </p>
+                        </div>
+                    </div>
+                    </a>
+                <div class="timeline-item">
+    <div class="timeline-year">2024</div>
+    <div class="timeline-content">
+        <a href="award.html#me-linh" target="_blank" style="text-decoration: none; color: inherit;">
+        <h3 class="award-title">Second Prize – Scientific Research at Me Linh Biological Station</h3>
+        <div class="award-carousel" data-images='[
+            "HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/Me Linh.jpg",
+            "HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tram sinh hoc Me Linh/z6781342188287_6a54d4d70cb7837a1af54cadb32d18d7.jpg",
+            "HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tram sinh hoc Me Linh/z6781342709094_19c23b6e9a9a088031046435961f590b.jpg",
+            "HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tram sinh hoc Me Linh/z6781344009363_145bc9551d2c3893ff8eb4b215a0d436.jpg",
+            "HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tram sinh hoc Me Linh/z6781349838859_7890a290791ea85e42f417b70f89c85f.jpg",
+            "HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tram sinh hoc Me Linh/z6781341284360_b880e4eb4ea52be5c1a5d849981abd89.jpg",
+            "HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tram sinh hoc Me Linh/z6781345427797_7f1260880baf7c32b66994bbb9754895.jpg",
+            "HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tram sinh hoc Me Linh/z6781350628327_6a434e52105934e78f4a6ffedb6d9fa1.jpg"
+        ]' style="display: flex; align-items: center; justify-content: center; gap: 130px;">
+            <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/Me Linh.jpg" alt="Me Linh Biological Station" class="carousel-img" style="max-width: 100%; max-height: 220px; display: block; margin: 0 10px; object-fit: contain;">
+        </div>
+        <p class="award-description">
+            Conducted a biology field research project focusing on local ecosystems, environmental data collection, 
+            and scientific reporting under a U.S.-based homeschooling program.
+        </p>
+    </div>
+</div>
+        </a>
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <a href="award.html#plastic-waste" target="_blank" style="text-decoration: none; color: inherit;">
+                            <h3 class="award-title">Certificate – Scientific Research on Plastic Waste Reduction</h3>
+                            <div class="award-carousel" data-images='["img/plastic1.jpg","img/plastic2.jpg"]'>
+                                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/Rac Thai.jpg" alt="Plastic Waste Reduction" class="carousel-img" style="max-width: 100%; max-height: 220px; display: block; margin: 0 auto; object-fit: contain;">
+                            </div>
+                            <p class="award-description">
+                                Independently led a study on the environmental impact of plastic waste and proposed feasible solutions
+                                for reduction and sustainable alternatives.
+                            </p>
+                    </div>
+                </div>
+                        </a>
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content" style="margin-left:0; margin-right:55%;">
+                        <a href="award.html#plastic-waste" target="_blank" style="text-decoration: none; color: inherit;">
+                        <h3 class="award-title">Gold Medal – AIGC Competition </h3>
+                        <div class="award-carousel" data-images='["img/aigc1.jpg","img/aigc2.jpg","img/aigc3.jpg"]'>
+                            <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/AIGC.jpg" alt="AIGC Competition" class="carousel-img" style="max-width: 100%; max-height: 220px; display: block; margin: 0 auto; object-fit: contain;">
+                        </div>
+                        <p class="award-description">
+                            Developed an AI-powered protective gear recognition system to ensure construction site safety by automatically 
+                            detecting if workers are properly equipped. This project won first place for innovation and practical impact.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        </a>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Leadership & Social Work</h2>
+            <div class="timeline">
+                <div class="timeline-item"></div>
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-content" style="margin-left:0; margin-right:55%;">
+                        <h3 class="award-title">Cultural Promotion Volunteer – Thang Long Imperial Citadel</h3>
+                        <p class="award-description">
+                            Assisted in raising public awareness about the historical and cultural value of the Thang Long Imperial Citadel 
+                            through guided tours and educational materials, as part of a heritage conservation initiative.
+                        </p>
+                        <div class="award-image" style="position: relative; aspect-ratio: 4/3; background: #111;">
+                <img src="Hoang Thanh Thang Long.jpg" 
+                    alt="Thang Long" 
+                    class="award-photo" data-index="0" style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: relative; z-index: 1; background: #222;">
+                <img src="ipitex2.jpg" 
+                    alt="presenting a scientific project at IPITEx 2024, standing beside a display board with charts and diagrams in a bright exhibition hall, focused and confident atmosphere" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="1">
+                <img src="z6782421039624_2f86e0b90beaa68ebfe2c1b84c02d034.jpg" 
+                    alt=" receiving a medal on stage, surrounded by event organizers and other participants, festive and proud mood in a decorated auditorium" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="2">
+                <button type="button" aria-label="Previous image"
+                    style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+                           background: none; border: none; color: #00d4ff; border-radius: 0;
+                           width: 32px; height: 40px; display: flex; align-items: center; justify-content: center;
+                           cursor: pointer; z-index: 2; font-size: 2.2rem; font-weight: bold; box-shadow: none;"
+                    class="award-arrow award-arrow-left">&#8634;</button>
+                <button type="button" aria-label="Next image"
+                    style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+                           background: none; border: none; color: #ff6b35; border-radius: 0;
+                           width: 32px; height: 40px; display: flex; align-items: center; justify-content: center;
+                           cursor: pointer; z-index: 2; font-size: 2.2rem; font-weight: bold; box-shadow: none;"
+                    class="award-arrow award-arrow-right">&#8635;</button>
+            </div>
+            <script>
+            (function() {
+                const awardCard = document.currentScript.parentElement;
+                const imageContainer = awardCard.querySelector('.award-image');
+                const images = imageContainer.querySelectorAll('.award-photo');
+                let current = 0;
+                let interval = null;
+
+                function showImage(idx) {
+                    images.forEach((img, i) => {
+                        if (i === idx) {
+                            img.style.opacity = 1;
+                            img.style.position = 'relative';
+                            img.style.zIndex = 1;
+                        } else {
+                            img.style.opacity = 0;
+                            img.style.position = 'absolute';
+                            img.style.zIndex = 1;
+                        }
+                    });
+                }
+
+                function nextImage() {
+                    current = (current + 1) % images.length;
+                    showImage(current);
+                }
+
+                function prevImage() {
+                    current = (current - 1 + images.length) % images.length;
+                    showImage(current);
+                }
+
+                // Arrow buttons
+                const leftBtn = imageContainer.querySelector('.award-arrow-left');
+                const rightBtn = imageContainer.querySelector('.award-arrow-right');
+                leftBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    prevImage();
+                });
+                rightBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    nextImage();
+                });
+
+                // Auto slide on hover over the image area
+                imageContainer.addEventListener('mouseenter', function() {
+                    if (interval) clearInterval(interval);
+                    interval = setInterval(nextImage, 1000);
+                });
+                imageContainer.addEventListener('mouseleave', function() {
+                    if (interval) clearInterval(interval);
+                    interval = null;
+                });
+
+                // Start with first image
+                showImage(current);
+            })();
+            </script>
+        </div>           
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content" style="margin-left:55%; margin-right:0%;">
+                        <h3 class="award-title">Community Volunteer – Thanh Nhàn Hospital</h3>
+                        <p class="award-description">
+                            Participated in a charity porridge distribution program, preparing and delivering meals to patients in need, 
+                            fostering empathy and community connection.
+                        </p>
+                        <div class="award-image" style="position: relative; aspect-ratio: 4/3; background: #111;">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tu thien/z6781336723114_f0224b7257f785fa1dfee6affd6f6ab1.jpg" 
+                    alt="phamdangvietbach volunteering at Thanh Nhan Hospital, distributing porridge to patients, wearing a blue volunteer shirt, smiling and interacting with patients in a hospital setting" 
+                    class="award-photo" data-index="0" style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: relative; z-index: 1; background: #222;">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tu thien/z6781338856390_d405c7308046a7e158c879af63c3257e.jpg" 
+                    alt="Nphamdangvietbach volunteering at Thanh Nhan Hospital, distributing porridge to patients, wearing a blue volunteer shirt, smiling and interacting with patients in a hospital setting" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="1">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tu thien/z6781339367206_7c62a235256e350f0d24ee41f05cb77f.jpg" 
+                    alt="phamdangvietbach 1" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="2">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tu thien/z6781390774419_542a02da67d4d7a2f705fc70a1dbfa7a.jpg" 
+                    alt="phamdangvietbach2" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="3">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tu thien/z6781391313946_d88075e28e69ee847d9a9f7c031301db.jpg" 
+                    alt="phamdangvietbach3" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="4">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/tu thien/z6781392045648_68da4dede2b18ba5759e556660da708f.jpg" 
+                    alt="phamdangvietbach4" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="5">
+                <button type="button" aria-label="Previous image"
+                    style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+                           background: none; border: none; color: #00d4ff; border-radius: 0;
+                           width: 32px; height: 40px; display: flex; align-items: center; justify-content: center;
+                           cursor: pointer; z-index: 2; font-size: 2.2rem; font-weight: bold; box-shadow: none;"
+                    class="award-arrow award-arrow-left">&#8634;</button>
+                <button type="button" aria-label="Next image"
+                    style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+                           background: none; border: none; color: #ff6b35; border-radius: 0;
+                           width: 32px; height: 40px; display: flex; align-items: center; justify-content: center;
+                           cursor: pointer; z-index: 2; font-size: 2.2rem; font-weight: bold; box-shadow: none;"
+                    class="award-arrow award-arrow-right">&#8635;</button>
+            </div>
+            <script>
+            (function() {
+                const awardCard = document.currentScript.parentElement;
+                const imageContainer = awardCard.querySelector('.award-image');
+                const images = imageContainer.querySelectorAll('.award-photo');
+                let current = 0;
+                let interval = null;
+
+                function showImage(idx) {
+                    images.forEach((img, i) => {
+                        if (i === idx) {
+                            img.style.opacity = 1;
+                            img.style.position = 'relative';
+                            img.style.zIndex = 1;
+                        } else {
+                            img.style.opacity = 0;
+                            img.style.position = 'absolute';
+                            img.style.zIndex = 1;
+                        }
+                    });
+                }
+
+                function nextImage() {
+                    current = (current + 1) % images.length;
+                    showImage(current);
+                }
+
+                function prevImage() {
+                    current = (current - 1 + images.length) % images.length;
+                    showImage(current);
+                }
+
+                // Arrow buttons
+                const leftBtn = imageContainer.querySelector('.award-arrow-left');
+                const rightBtn = imageContainer.querySelector('.award-arrow-right');
+                leftBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    prevImage();
+                });
+                rightBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    nextImage();
+                });
+
+                // Auto slide on hover over the image area
+                imageContainer.addEventListener('mouseenter', function() {
+                    if (interval) clearInterval(interval);
+                    interval = setInterval(nextImage, 1000);
+                });
+                imageContainer.addEventListener('mouseleave', function() {
+                    if (interval) clearInterval(interval);
+                    interval = null;
+                });
+
+                // Start with first image
+                showImage(current);
+            })();
+            </script>
+        </div>              
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3 class="award-title">Volunteer – SOS Children's Village</h3>
+                        <p class="award-description">
+                            Collaborated with classmates to organize interactive activities and educational games for children in the SOS Village, 
+                            aiming to spread joy and build emotional support for underprivileged youth.
+                        </p>
+                        <div class="award-image" style="position: relative; aspect-ratio: 4/3; background: #111;">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/lang tre em sos/z6781362994949_0e27abe51af78fade554a3812cac71cd.jpg" 
+                    alt="Làng trẻ em SOS" 
+                    class="award-photo" data-index="0" style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: relative; z-index: 1; background: #222;">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/lang tre em sos/z6781362977552_534409755e401956c6d833d2eb42194a.jpg" 
+                    alt="lang tre em sos" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="1">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/lang tre em sos/z6781362981754_b42837c2b58293a0c2eae013b090d5e1.jpg" 
+                    alt="phamdangvietbach volunteering at SOS Children's Village, engaging with children in a playful and educational environment, wearing a blue volunteer shirt, smiling and interacting with the kids" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="2">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/lang tre em sos/z6781362982463_35d7700825e13b6b74e80ef065d92d03.jpg" 
+                    alt="phamdangvietbach volunteering at SOS Children's Village, engaging with children in a playful and educational environment, wearing a blue volunteer shirt, smiling and interacting with the kids" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="3">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/lang tre em sos/z6781362982586_deff3f94e7c5ca66a2f26c8f1192c3c2.jpg" 
+                    alt="phamdangvietbach volunteering at SOS Children's Village, engaging with children in a playful and educational environment, wearing a blue volunteer shirt, smiling and interacting with the kids" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="4">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/lang tre em sos/z6781362973719_222d824c858e89e63a5b4baf429de8ce.jpg" 
+                    alt="phamdangvietbach volunteering at SOS Children's Village, engaging with children in a playful and educational environment, wearing a blue volunteer shirt, smiling and interacting with the kids" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="5">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/lang tre em sos/z6781362988891_8b2f28c762743221caac132c63331aad.jpg" 
+                    alt="phamdangvietbach volunteering at SOS Children's Village, engaging with children in a playful and educational environment, wearing a blue volunteer shirt, smiling and interacting with the kids" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="6">
+                <img src="HONORS & AWARDS-20250811T034256Z-1-001/HONORS & AWARDS/lang tre em sos/z6781362992604_7b76df60b4f0ecfdedebbdac2839e6b5.jpg" 
+                    alt="phamdangvietbach volunteering at SOS Children's Village, engaging with children in a playful and educational environment, wearing a blue volunteer shirt, smiling and interacting with the kids" 
+                    style="width: 100%; height: 100%; object-fit: contain; border-radius: 10px; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.3s; z-index: 1; background: #222;" 
+                    class="award-photo" data-index="7">
+                <button type="button" aria-label="Previous image"
+                    style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+                           background: none; border: none; color: #00d4ff; border-radius: 0;
+                           width: 32px; height: 40px; display: flex; align-items: center; justify-content: center;
+                           cursor: pointer; z-index: 2; font-size: 2.2rem; font-weight: bold; box-shadow: none;"
+                    class="award-arrow award-arrow-left">&#8634;</button>
+                <button type="button" aria-label="Next image"
+                    style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+                           background: none; border: none; color: #ff6b35; border-radius: 0;
+                           width: 32px; height: 40px; display: flex; align-items: center; justify-content: center;
+                           cursor: pointer; z-index: 2; font-size: 2.2rem; font-weight: bold; box-shadow: none;"
+                    class="award-arrow award-arrow-right">&#8635;</button>
+            </div>
+            <script>
+            (function() {
+                const awardCard = document.currentScript.parentElement;
+                const imageContainer = awardCard.querySelector('.award-image');
+                const images = imageContainer.querySelectorAll('.award-photo');
+                let current = 0;
+                let interval = null;
+
+                function showImage(idx) {
+                    images.forEach((img, i) => {
+                        if (i === idx) {
+                            img.style.opacity = 1;
+                            img.style.position = 'relative';
+                            img.style.zIndex = 1;
+                        } else {
+                            img.style.opacity = 0;
+                            img.style.position = 'absolute';
+                            img.style.zIndex = 1;
+                        }
+                    });
+                }
+
+                function nextImage() {
+                    current = (current + 1) % images.length;
+                    showImage(current);
+                }
+
+                function prevImage() {
+                    current = (current - 1 + images.length) % images.length;
+                    showImage(current);
+                }
+
+                // Arrow buttons
+                const leftBtn = imageContainer.querySelector('.award-arrow-left');
+                const rightBtn = imageContainer.querySelector('.award-arrow-right');
+                leftBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    prevImage();
+                });
+                rightBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    nextImage();
+                });
+
+                // Auto slide on hover over the image area
+                imageContainer.addEventListener('mouseenter', function() {
+                    if (interval) clearInterval(interval);
+                    interval = setInterval(nextImage, 1000);
+                });
+                imageContainer.addEventListener('mouseleave', function() {
+                    if (interval) clearInterval(interval);
+                    interval = null;
+                });
+
+                // Start with first image
+                showImage(current);
+            })();
+            </script>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title fade-in">Contact</h2>
+            <form class="contact-form fade-in" action="https://formspree.io/f/xdoqzqzq" method="POST">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        
+        // Nếu link bắt đầu bằng '#' thì mới smooth scroll
+        if (href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+        // Nếu là file HTML khác thì để mặc định, không preventDefault
+    });
+});
+
+        // Scroll animations
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            const windowHeight = window.innerHeight;
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Contact form handling
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple validation
+            if (name && email && message) {
+                alert('Thank you for your message! I will get back to you soon.');
+                this.reset();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Initialize animations
+        window.addEventListener('load', () => {
+            createParticles();
+            handleScrollAnimations();
+        });
+
+        window.addEventListener('scroll', handleScrollAnimations);
+
+        // Add dynamic nav background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                nav.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+    </script>
+</body>
+</html>
